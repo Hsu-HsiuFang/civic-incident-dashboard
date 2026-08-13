@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Civic Incident Dashboard</title>
+
+    <!-- Chart.js is used only to DISPLAY the category counts
+         already calculated by Azure Logic Apps -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .chart-container {
+            height: 400px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f2f5;
+        }
+
+        #lastUpdated {
+            color: #555;
+            font-size: 14px;
+        }
+
+        #errorMessage {
+            display: none;
+            background: #ffecec;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 800px) {
+            .kpis {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Civic Incident Dashboard</h1>
+    <p>Community Service Incident Overview</p>
+</header>
+
+<main>
+
+    <div id="errorMessage">
+        Dashboard data could not be loaded.
+    </div>
+
+    <!-- KPI cards -->
+    <section class="kpis">
+
+        <div class="card">
+            <h3>Total Incidents</h3>
+            <div id="totalIncidents" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Open Incidents</h3>
+            <div id="openIncidents" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Incidents</h3>
+            <div id="resolvedIncidents" class="number">-</div>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <div id="inProgressIncidents" class="number">-</div>
+        </div>
+
+    </section>
+
+
+    <!-- Category chart -->
+    <section class="panel">
+
+        <h2>Incidents by Category</h2>
+
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+    </section>
+
+
+    <!-- Recent records -->
+    <section class="panel">
+
+        <h2>Recent Incidents</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Incident ID</th>
+                        <th>Date</th>
+                        <th>Suburb</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentRecordsBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <p id="lastUpdated">
+        Last updated: loading...
+    </p>
+
+</main>
+
+
+<!-- Our JavaScript -->
+<script src="app.js"></script>
+
+</body>
+
+</html>
